@@ -1,0 +1,12 @@
+[project]
+name = "journalctl-viewer-backend"
+version = "0.1.0"
+description = "Backend that fetches journalctl logs and serves them as JSON"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>journalctl viewer</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        background: #1e1e1e;
+        color: #ddd;
+      }
+      header {
+        padding: 0.75rem 1rem;
+        background: #252526;
+        border-bottom: 1px solid #333;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header label {
+        font-size: 0.85rem;
+      }
+      header input {
+        background: #333;
+        color: #ddd;
+        border: 1px solid #444;
+        border-radius: 3px;
+        padding: 0.25rem 0.4rem;
+      }
+      button {
+        background: #0e639c;
+        color: #fff;
+        border: none;
+        border-radius: 3px;
+        padding: 0.35rem 0.8rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1177bb;
+      }
+      #status {
+        font-size: 0.8rem;
+        color: #999;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 0.25rem 0.6rem;
+        border-bottom: 1px solid #2a2a2a;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+      td.message {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #252526;
+      }
+      .prio-err,
+      .prio-crit,
+      .prio-alert,
+      .prio-emerg {
+        color: #f48771;
+      }
+      .prio-warning {
+        color: #cca700;
+      }
+      .prio-debug {
+        color: #888;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <label>lines <input id="lines" type="number" value="100" min="1" max="10000" /></label>
+      <label>unit <input id="unit" type="text" placeholder="e.g. sshd.service" /></label>
+      <button id="refresh">Refresh</button>
+      <span id="status"></span>
+    </header>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Priority</th>
+          <th>Unit</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
